@@ -1,0 +1,106 @@
+{
+  "agents": {
+    "entries": {
+      "main": {
+        "name": "main",
+        "workspace": "C:\\Users\\YOUR_USER\\.openclaw\\workspace",
+        "agentDir": "C:\\Users\\YOUR_USER\\.openclaw\\agents\\main\\agent",
+        "identity": { "name": "main" }
+      }
+    },
+    "defaults": {
+      "workspace": "C:\\Users\\YOUR_USER\\.openclaw\\workspace",
+      "model": {
+        "primary": "ollama/glm-4.7-flash",
+        "fallbacks": ["ollama/qwen3.5:9b"]
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "anthropic": {
+        "config": { "sessionCatalog": { "enabled": false } }
+      },
+      "codex": {
+        "config": { "sessionCatalog": { "enabled": false } }
+      },
+      "ollama": { "enabled": true }
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "REPLACE_WITH_GATEWAY_TOKEN"
+    },
+    "port": 18789,
+    "bind": "loopback",
+    "tailscale": { "mode": "off" }
+  },
+  "tools": { "profile": "full" },
+  "skills": { "install": { "nodeManager": "npm" } },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "ollama": {
+        "baseUrl": "http://127.0.0.1:11434",
+        "api": "ollama",
+        "apiKey": "ollama-local",
+        "models": [
+          {
+            "id": "glm-4.7-flash",
+            "name": "glm-4.7-flash",
+            "reasoning": true,
+            "input": ["text"],
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "contextWindow": 202752,
+            "maxTokens": 16384,
+            "thinkingLevelMap": { "off": "false", "minimal": null, "low": "true", "medium": "true", "high": "true", "xhigh": null, "max": "true" },
+            "compat": { "supportsTools": true, "supportsUsageInStreaming": true, "supportsJsonSchemaResponseFormat": true },
+            "contextTokens": 32768
+          },
+          {
+            "id": "qwen3.5:9b",
+            "name": "qwen3.5:9b",
+            "reasoning": true,
+            "input": ["text", "image"],
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "contextWindow": 262144,
+            "maxTokens": 16384,
+            "thinkingLevelMap": { "off": "false", "minimal": null, "low": "true", "medium": "true", "high": "true", "xhigh": null, "max": "true" },
+            "compat": { "supportsTools": true, "supportsUsageInStreaming": true, "supportsJsonSchemaResponseFormat": true },
+            "contextTokens": 32768
+          },
+          {
+            "id": "qwen3.5:4b",
+            "name": "qwen3.5:4b",
+            "reasoning": true,
+            "input": ["text", "image"],
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "contextWindow": 262144,
+            "maxTokens": 16384,
+            "thinkingLevelMap": { "off": "false", "minimal": null, "low": "true", "medium": "true", "high": "true", "xhigh": null, "max": "true" },
+            "compat": { "supportsTools": true, "supportsUsageInStreaming": true, "supportsJsonSchemaResponseFormat": true },
+            "contextTokens": 32768
+          },
+          {
+            "id": "qwen2.5-coder:1.5b",
+            "name": "qwen2.5-coder:1.5b",
+            "reasoning": false,
+            "input": ["text"],
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "contextWindow": 32768,
+            "maxTokens": 16384,
+            "compat": { "supportsTools": true, "supportsUsageInStreaming": true, "supportsJsonSchemaResponseFormat": true },
+            "contextTokens": 32768
+          }
+        ]
+      }
+    }
+  },
+  "hooks": {
+    "internal": {
+      "entries": { "session-memory": { "enabled": true } }
+    }
+  }
+}

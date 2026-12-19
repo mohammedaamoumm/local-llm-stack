@@ -1,0 +1,2 @@
+# Optional Python helper (llm.py uses the OpenAI-compatible API exposed by Ollama)
+openai>=1.0

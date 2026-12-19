@@ -1,0 +1,24 @@
+# Logs and local runtime state
+*.log
+*.tmp
+.ollama/
+.openclaw/
+
+# Local secrets / overrides (never commit real tokens or machine-specific configs)
+.env
+*.local.json
+secrets/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
