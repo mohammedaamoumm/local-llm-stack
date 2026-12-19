@@ -40,3 +40,13 @@ stream output (perceived latency), summarize long histories instead of growing c
 ## 10. Measure, don't guess
 `python3 bench.py <model> --ctx 4096 --threads 4` → cold/warm TTFT, prompt & gen tok/s.
 Re-run after every knob change; shared/noisy machines need medians of warm runs.
+
+## One-click setup (any user, any machine)
+Prerequisite: Python 3. Then one command does everything — hardware detection,
+Ollama install if missing, optimized server (flash-attention, q8_0 KV cache,
+keep-alive, queue/timeout limits), tier model pull (deduplicated), preload,
+smoke test, config.json + env file, autostart (systemd user / Windows Startup):
+- Linux/macOS: `./install.sh`  (options: `--dry-run --fast-only --no-autostart --bench`)
+- Windows: `powershell -ExecutionPolicy Bypass -File .\install.ps1`  (options: `-DryRun -FastOnly -NoAutostart -Bench`)
+`--fast-only` pulls only the fast model (small download, ideal first run).
+Custom Ollama binary: `OLLAMA_BIN=/path/to/ollama ./install.sh`.
