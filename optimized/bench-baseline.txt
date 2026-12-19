@@ -1,0 +1,4 @@
+cold {"ttft_s": 28.34, "wall_s": 45.21, "prompt_tok_s": 64.9, "gen_tok_s": 9.4, "load_s": 27.38, "gen_tokens": 160}
+warm {"ttft_s": 0.2, "wall_s": 13.52, "prompt_tok_s": 617.8, "gen_tok_s": 12.0, "load_s": 0.1, "gen_tokens": 160}
+warm {"ttft_s": 0.1, "wall_s": 19.9, "prompt_tok_s": 2257.3, "gen_tok_s": 8.1, "load_s": 0.0, "gen_tokens": 160}
+{"model": "qwen2.5-coder:1.5b", "ctx": 32768, "threads": 4, "median_gen_tok_s": 10.05, "median_ttft_s": 0.15000000000000002}
